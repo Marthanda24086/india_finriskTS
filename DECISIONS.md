@@ -73,5 +73,23 @@
 - **Rationale**: Rigorous Diebold-Mariano testing with Newey-West MA(4) standard errors validates economic and statistical superiority without data leakage.
 - **Alternatives Rejected**: Unverified claims without formal hypothesis testing.
 
+## 2026-11-02: Phase 5 Deep Sequence Models & Hypothesis H3 Decisions
+
+### D14: Deep Sequence Model Architecture & Tokenization Choices
+- **Decision**: Lookback window set to $L = 30$ trading days (~6 calendar weeks). LSTM uses 2 recurrent layers with hidden dimension $H=48$. PatchTST uses channel independence with patch length $P=6$ and stride $S=3$. iTransformer treats each variate's full 30-day temporal history as an individual variate token with attention computed across variates.
+- **Rationale**: Captures short-to-medium volatility memory without excessive parameter explosion on 2,869 daily samples.
+- **Alternatives Rejected**: Point-wise Transformer self-attention across raw daily returns (causes catastrophic attention dispersion due to low signal-to-noise ratio).
+
+### D15: Hardware Compatibility & Multi-Core CPU Optimization
+- **Decision**: Models detect executable CUDA support dynamically via `is_cuda_executable()`. If current PyTorch wheel lacks compiled SASS kernels for newer GPU compute capabilities (e.g. Blackwell sm_120 on RTX 50-series), execution falls back seamlessly to multi-threaded CPU processing (8 intra-op threads on 16-core system).
+- **Rationale**: Ensures 100% operational reliability, zero runtime crashes, and laptop-first reproducibility (Rule R8).
+- **Alternatives Rejected**: Hardcoding `.cuda()` which crashes on unsupported driver/kernel combinations.
+
+### D16: Pre-Registered Hypothesis H3 Empirical Findings
+- **Decision**: Hypothesis H3 is confirmed on the validation period. LSTM achieved QLIKE -6.3117 (not statistically different from LightGBM, DM $p = 0.5789$). Both PatchTST (QLIKE -6.1456, DM $p = 0.0108$) and iTransformer (QLIKE -6.0645, DM $p = 0.0281$) were statistically significantly outperformed by LightGBM (-6.2932).
+- **Rationale**: Deep sequence Transformers require vastly larger token datasets (millions of observations) than the ~2,800 daily samples available in financial macro time series. Shallow gradient boosting with greedy histogram splitting remains superior for tabular summary features.
+- **Alternatives Rejected**: Reporting unverified superiority of deep models.
+
+
 
 

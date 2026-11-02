@@ -24,6 +24,7 @@ Logged per Rule R2 (Verify before use). All entries verified as of November 2026
 | `arch` | `>=7.0.0` (8.0.0 installed) | 2026-11-02 | Econometric GARCH, EGARCH, covariance modeling | NCSA / BSD-compatible |
 | `scikit-learn` | `>=1.4.0` (1.9.1 installed) | 2026-11-02 | Machine learning models (Ridge, Lasso, ElasticNet, RF) | BSD 3-Clause |
 | `lightgbm` | `>=4.3.0` (4.7.0 installed) | 2026-11-02 | Gradient boosted decision trees | MIT |
+| `torch` | `2.15.0+cpu` | 2026-11-02 | Deep sequence models (LSTM, PatchTST, iTransformer) | PyTorch BSD-style |
 
 ## 3. Literature References
 - Patton, A. J. (2011). *Volatility forecast comparison using imperfect volatility proxies*. Journal of Econometrics, 160(1), 246-256. [Verified: QLIKE robustness to noise].

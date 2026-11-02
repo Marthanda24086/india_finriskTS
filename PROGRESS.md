@@ -6,7 +6,8 @@
 - **Phase 2 (Features, Targets & Leakage Tests)**: COMPLETED (Tagged `phase-2`)
 - **Phase 3 (Econometric Baselines: HAR-RV, GARCH, EGARCH)**: COMPLETED (Tagged `phase-3`)
 - **Phase 4 (Feature-Based Machine Learning: Ridge, Lasso, LightGBM, RF)**: COMPLETED (Tagged `phase-4`)
-- **Phase 5 (Deep Sequence Models: LSTM, PatchTST / iTransformer)**: READY TO START
+- **Phase 5 (Deep Sequence Models: LSTM, PatchTST, iTransformer)**: COMPLETED (Tagged `phase-5`)
+- **Phase 6 (Regime Analysis & Hypothesis H5)**: READY TO START
 
 ## Phase Status Summary
 - [x] Architecture design & implementation plan approved
@@ -15,7 +16,7 @@
 - [x] Config files created (`configs/*.yaml`)
 - [x] Documentation created (`hypotheses.md`, `sources.md`, `theory/*.md`)
 - [x] Source code modules (`src/indiafints/data/*.py`, `visualisation/*.py`, `models/*.py`)
-- [x] Test suite implemented and 100% passing (33/33 tests green)
+- [x] Test suite implemented and 100% passing (37/37 tests green)
 - [x] Data download & validation pipeline executed on real market data (4,619 trading days)
 - [x] EDA charts & data quality report generated in `reports/`
 - [x] Phase 2: Feature engineering with `available_at` metadata (65 features) & 5-day RV target (6 targets)
@@ -26,8 +27,10 @@
 - [x] Phase 4: Feature-based ML models (Ridge, Lasso, ElasticNet, Random Forest, LightGBM)
 - [x] Phase 4: Hypothesis H1 cross-asset information ablation confirmed (DM stat +2.646, p = 0.0082)
 - [x] Phase 4: Hypothesis H2 ML vs. Econometrics confirmed (RF beats HAR-RV, DM stat +3.085, p = 0.0020; LightGBM beats HAR-RV, DM stat +2.313, p = 0.0207)
-- [ ] Phase 5: Deep sequence models (LSTM, PatchTST / iTransformer architectures)
+- [x] Phase 5: Deep sequence models (LSTM, PatchTST, iTransformer) implemented and evaluated
+- [x] Phase 5: Hypothesis H3 confirmed (Transformers do not beat LightGBM on 2,800 daily samples; LightGBM beats PatchTST p=0.0108 and iTransformer p=0.0281)
+- [ ] Phase 6: Regime analysis (Calm vs Normal vs Turbulent regimes) and testing Hypothesis H5
 
 ## Next Step
-Proceed to Phase 5: Deep Sequence Models (LSTM, PatchTST, and testing Hypothesis H3).
+Proceed to Phase 6: Regime Analysis & Adaptive Evaluation (testing Hypothesis H5).
 

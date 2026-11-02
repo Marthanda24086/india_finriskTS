@@ -1,6 +1,7 @@
 """Econometric and statistical baseline volatility models."""
 
 from indiafints.models.base import VolatilityModel
+from indiafints.models.deep_models import DeepVolatilityModel
 from indiafints.models.evaluation import diebold_mariano_test, evaluate_forecasts
 from indiafints.models.garch import GarchBaselineModel
 from indiafints.models.har import HarRvModel
@@ -12,6 +13,7 @@ __all__ = [
     "GarchBaselineModel",
     "LinearVolatilityModel",
     "TreeVolatilityModel",
+    "DeepVolatilityModel",
     "evaluate_forecasts",
     "diebold_mariano_test",
 ]
