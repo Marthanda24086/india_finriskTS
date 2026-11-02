@@ -1,0 +1,32 @@
+{
+  "NSEI_2008-01-01_2026-11-01.parquet": {
+    "ticker": "^NSEI",
+    "filename": "NSEI_2008-01-01_2026-11-01.parquet",
+    "sha256": "8b651fb1dc05dc32e2e06b5f0df302895b9b709c6829ae0c109a818a11d8568a",
+    "provider": "YahooProvider",
+    "start": "2008-01-01",
+    "end": "2026-11-01",
+    "rows": 4619,
+    "retrieved_at": "2026-11-02T15:17:06.110038+00:00"
+  },
+  "NSEBANK_2008-01-01_2026-11-01.parquet": {
+    "ticker": "^NSEBANK",
+    "filename": "NSEBANK_2008-01-01_2026-11-01.parquet",
+    "sha256": "338e364ac4f289bf094b128aebf6f1a2ecbcceb18fd0ddeb5284064de91e3fe5",
+    "provider": "YahooProvider",
+    "start": "2008-01-01",
+    "end": "2026-11-01",
+    "rows": 4634,
+    "retrieved_at": "2026-11-02T15:17:06.938535+00:00"
+  },
+  "INDIAVIX_2008-01-01_2026-11-01.parquet": {
+    "ticker": "^INDIAVIX",
+    "filename": "INDIAVIX_2008-01-01_2026-11-01.parquet",
+    "sha256": "f5a7b0475c7310e14496d3046c2b50e189c088fdc61d1a8964e7eb609543d318",
+    "provider": "YahooProvider",
+    "start": "2008-01-01",
+    "end": "2026-11-01",
+    "rows": 4572,
+    "retrieved_at": "2026-11-02T15:17:07.528521+00:00"
+  }
+}
