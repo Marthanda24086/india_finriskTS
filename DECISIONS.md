@@ -44,3 +44,16 @@
 - **Rationale**: Standard mean/variance scaling is vulnerable to extreme market shocks (e.g. 2008 GFC). Fitting scalers on validation or test sets leaks future dispersion parameters (violating Rule R4 and R5).
 - **Alternatives Rejected**: StandardScaler fitted across the full dataset; MinMaxScaler (compresses data if post-2020 extremes exceed pre-2020 peaks).
 
+## 2026-11-02: Phase 3 Econometric Baselines Design Decisions
+
+### D9: Multi-Step GARCH & EGARCH Horizon Aggregation
+- **Decision**: GARCH(1,1) multi-step forecasts are aggregated using recursive conditional expectations over $h=5$. EGARCH(1,1) uses simulation filtering (250 paths) because analytic multi-step expectations are unavailable for asymmetric exponential volatility equations.
+- **Rationale**: Realized volatility target spans 5 days; single-day ahead forecasts cannot be directly evaluated against multi-day cumulative targets without proper temporal aggregation.
+- **Alternatives Rejected**: Multiplying 1-day ahead GARCH forecast by 5 (ignores geometric mean reversion toward unconditional variance).
+
+### D10: Diebold-Mariano Test with Newey-West Truncation Lag q=4
+- **Decision**: Pairwise model comparison uses the Diebold-Mariano test with Bartlett kernel spectral estimation and truncation lag $q = h - 1 = 4$.
+- **Rationale**: Forecasting an overlapping 5-day target at daily frequency induces an $\text{MA}(4)$ serial correlation in the loss differential sequence $d_t$. Standard t-tests underestimate variance and severely inflate Type I error rates.
+- **Alternatives Rejected**: Standard unadjusted paired t-test; arbitrary lag rules (e.g. $q=20$).
+
+
