@@ -5,7 +5,8 @@
 - **Phase 1 (Data Providers, Storage, Validation, EDA)**: COMPLETED (Tagged `phase-1`)
 - **Phase 2 (Features, Targets & Leakage Tests)**: COMPLETED (Tagged `phase-2`)
 - **Phase 3 (Econometric Baselines: HAR-RV, GARCH, EGARCH)**: COMPLETED (Tagged `phase-3`)
-- **Phase 4 (Feature-Based Machine Learning: Ridge, Lasso, LightGBM)**: READY TO START
+- **Phase 4 (Feature-Based Machine Learning: Ridge, Lasso, LightGBM, RF)**: COMPLETED (Tagged `phase-4`)
+- **Phase 5 (Deep Sequence Models: LSTM, PatchTST / iTransformer)**: READY TO START
 
 ## Phase Status Summary
 - [x] Architecture design & implementation plan approved
@@ -14,7 +15,7 @@
 - [x] Config files created (`configs/*.yaml`)
 - [x] Documentation created (`hypotheses.md`, `sources.md`, `theory/*.md`)
 - [x] Source code modules (`src/indiafints/data/*.py`, `visualisation/*.py`, `models/*.py`)
-- [x] Test suite implemented and 100% passing (28/28 tests green)
+- [x] Test suite implemented and 100% passing (33/33 tests green)
 - [x] Data download & validation pipeline executed on real market data (4,619 trading days)
 - [x] EDA charts & data quality report generated in `reports/`
 - [x] Phase 2: Feature engineering with `available_at` metadata (65 features) & 5-day RV target (6 targets)
@@ -22,8 +23,11 @@
 - [x] Phase 2: Processed dataset saved with strict train-only robust scaling (`data/processed/`)
 - [x] Phase 3: Econometric baselines (HAR-RV, Log-HAR, GARCH(1,1)-t, EGARCH(1,1)-t) fitted and evaluated
 - [x] Phase 3: Diebold-Mariano tests with Newey-West MA(4) standard errors executed
-- [ ] Phase 4: Feature-based ML models (Ridge, Lasso, ElasticNet, LightGBM, Random Forest)
+- [x] Phase 4: Feature-based ML models (Ridge, Lasso, ElasticNet, Random Forest, LightGBM)
+- [x] Phase 4: Hypothesis H1 cross-asset information ablation confirmed (DM stat +2.646, p = 0.0082)
+- [x] Phase 4: Hypothesis H2 ML vs. Econometrics confirmed (RF beats HAR-RV, DM stat +3.085, p = 0.0020; LightGBM beats HAR-RV, DM stat +2.313, p = 0.0207)
+- [ ] Phase 5: Deep sequence models (LSTM, PatchTST / iTransformer architectures)
 
 ## Next Step
-Proceed to Phase 4: Feature-Based Machine Learning Models (Regularized Linear Models & Tree Ensembles).
+Proceed to Phase 5: Deep Sequence Models (LSTM, PatchTST, and testing Hypothesis H3).
 

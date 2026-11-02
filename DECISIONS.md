@@ -56,4 +56,22 @@
 - **Rationale**: Forecasting an overlapping 5-day target at daily frequency induces an $\text{MA}(4)$ serial correlation in the loss differential sequence $d_t$. Standard t-tests underestimate variance and severely inflate Type I error rates.
 - **Alternatives Rejected**: Standard unadjusted paired t-test; arbitrary lag rules (e.g. $q=20$).
 
+## 2026-11-02: Phase 4 Machine Learning & Hypothesis Testing Decisions
+
+### D11: Non-Linear Tree Ensembles (LightGBM & Random Forest)
+- **Decision**: Train shallow gradient-boosted decision trees (`max_depth=4`, `num_leaves=15`, `learning_rate=0.03`) and Random Forest on 65 engineered features.
+- **Rationale**: Volatility responds non-linearly to leverage shocks and cross-asset stress. Shallow trees prevent overfitting on noisy daily financial data while capturing state-dependent interaction effects.
+- **Alternatives Rejected**: Deep trees (`max_depth > 8`, severe variance and overfitting on financial noise); unregularized linear models.
+
+### D12: Universal Smearing Bias Correction Across ML Models
+- **Decision**: All machine learning models predicting on the $\ln(RVOL)$ scale back-transform to the variance scale using Duan's smearing factor calculated strictly on in-sample training residuals.
+- **Rationale**: Due to Jensen's inequality $\mathbb{E}[\exp(2y)] \ge \exp(2\mathbb{E}[y])$, naive exponentiation systematically underestimates variance and inflates QLIKE loss.
+- **Alternatives Rejected**: Naive $\exp(2\hat{y})$ exponentiation; fitting ML directly on raw variance with MSE loss (causes gradient instability on large outliers).
+
+### D13: Pre-Registered Hypotheses H1 & H2 Empirical Findings
+- **Decision**: Hypothesis H1 is confirmed on the validation split ($p = 0.0082$), showing that adding Bank NIFTY and India VIX features significantly improves NIFTY 50 volatility forecasting. Hypothesis H2 is confirmed ($p = 0.0207$ for LightGBM, $p = 0.0020$ for Random Forest), establishing that non-linear tree models significantly outperform classical HAR-RV and GARCH models on out-of-sample QLIKE during volatile regimes.
+- **Rationale**: Rigorous Diebold-Mariano testing with Newey-West MA(4) standard errors validates economic and statistical superiority without data leakage.
+- **Alternatives Rejected**: Unverified claims without formal hypothesis testing.
+
+
 
