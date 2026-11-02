@@ -1,0 +1,35 @@
+# Feature Engineering Configuration
+forecast_origin:
+  time_ist: "15:30"
+  calendar: "NSE"
+
+target:
+  name: "rv_5d"
+  horizon_days: 5
+  scale: "log_rvol"
+  proxy: "close_to_close"
+  robustness_proxy: "parkinson"
+
+feature_groups:
+  returns:
+    enabled: true
+    lags: [1, 2, 3, 5, 10, 21]
+    cumulative_windows: [5, 10, 21]
+    available_at: "t_close"
+
+  volatility:
+    enabled: true
+    rolling_windows: [5, 10, 20, 30, 60]
+    ewma_spans: [10, 20, 60]
+    downside_semivariance_windows: [20, 60]
+    available_at: "t_close"
+
+  cross_asset:
+    enabled: true
+    rolling_correlation_windows: [20, 60]
+    vix_spreads: true
+    available_at: "t_close"
+
+transformations:
+  winsorize: false
+  scaler: "robust"

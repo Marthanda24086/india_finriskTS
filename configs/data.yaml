@@ -1,0 +1,39 @@
+# Data Configuration for IndiaFinTS-Risk
+instruments:
+  target:
+    name: "NIFTY 50"
+    symbol: "NIFTY"
+    yahoo_ticker: "^NSEI"
+    asset_class: "equity_index"
+  covariates:
+    - name: "NIFTY Bank"
+      symbol: "BANKNIFTY"
+      yahoo_ticker: "^NSEBANK"
+      asset_class: "equity_index"
+    - name: "India VIX"
+      symbol: "INDIAVIX"
+      yahoo_ticker: "^INDIAVIX"
+      asset_class: "implied_volatility"
+
+date_range:
+  start: "2008-01-01"
+  end: "2026-11-01"
+
+provider:
+  primary: "yahoo"
+  fallback: "csv"
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+
+validation:
+  max_stale_days: 3
+  extreme_return_threshold: 0.15
+  calendar_gap_days: 5
+  zero_volume_allowed: true
+
+missing_data_policy:
+  returns: "no_fill"
+  levels_max_ffill_days: 3
+  staleness_flag: true
+  backfill: false

@@ -1,0 +1,24 @@
+# Model Hyperparameters and Specifications
+baselines:
+  har_rv:
+    lags: [1, 5, 22]
+  garch:
+    p: 1
+    q: 1
+    dist: "skewt"
+  egarch:
+    p: 1
+    q: 1
+    dist: "skewt"
+
+ml_models:
+  ridge:
+    alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.03
+    max_depth: 4
+    num_leaves: 15
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42

@@ -1,0 +1,17 @@
+# Chronological Data Splits (FROZEN per Rule R5)
+# NEVER modify test boundaries after model exploration begins.
+
+train:
+  start_date: "2008-01-01"
+  end_date: "2019-12-31"
+  description: "Pre-COVID training regime (~12 years, includes 2008 GFC, 2013 taper tantrum)"
+
+validation:
+  start_date: "2020-01-01"
+  end_date: "2021-12-31"
+  description: "COVID crash and recovery shock regime (~2 years)"
+
+test:
+  start_date: "2022-01-01"
+  end_date: "2026-11-01"
+  description: "Out-of-sample frozen test regime (~4.8 years, Ukraine war, rate hike cycle, 2024 elections)"

@@ -1,0 +1,23 @@
+# Experiments & Ablations Configuration
+reproducibility:
+  seed: 42
+  track_git_hash: true
+  track_env_specs: true
+
+experiments:
+  - id: "exp01_univariate_vs_multivariate"
+    hypothesis: "H1"
+    target: "rv_5d"
+    models: ["har_rv", "garch", "ridge", "lightgbm"]
+    feature_sets: ["nifty_only", "nifty_plus_bank", "full_multivariate"]
+
+  - id: "exp02_ml_vs_econometrics"
+    hypothesis: "H2"
+    target: "rv_5d"
+    models: ["har_rv", "garch", "egarch", "ridge", "lightgbm"]
+    eval_metrics: ["qlike", "mse", "mae", "rmse"]
+
+  - id: "exp03_regime_evaluation"
+    hypothesis: "H5"
+    regimes: ["calm", "normal", "turbulent"]
+    stratify_by: "vix_quantile"
