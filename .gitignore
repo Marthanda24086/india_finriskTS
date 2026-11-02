@@ -45,6 +45,7 @@ data/raw/*.csv
 data/raw/*.parquet
 !data/raw/manifest.json
 data/interim/
-data/processed/
+data/processed/*.parquet
+!data/processed/feature_metadata.json
 runs/
 reports/figures/*.png

@@ -26,3 +26,21 @@
 - **Decision**: Returns are never forward-filled. Secondary level features (e.g. India VIX) can be forward-filled up to 3 days with an explicit boolean staleness indicator.
 - **Rationale**: Forward-filling prices generates false 0 returns, artificially suppressing volatility estimates. Secondary level variables can tolerate brief holiday mismatches if explicitly flagged.
 - **Alternatives Rejected**: Naive `.ffill()` across all columns (generates zero-return spikes); dropping mismatched rows (desynchronizes time steps).
+
+## 2026-11-02: Phase 2 Feature & Target Design Decisions
+
+### D6: Modeling Scale vs Evaluation Scale
+- **Decision**: Models will predict $\log(RVOL) = \ln(\sqrt{RV_{t, t+5}})$, but evaluation will take place on the variance scale for QLIKE/MSE and volatility scale for MAE/RMSE.
+- **Rationale**: Volatility is strictly positive and approximately log-normally distributed. Training directly on variance leads to quadratic gradient explosions during turbulent regimes. Log transformation stabilizes variance across regimes.
+- **Alternatives Rejected**: Training directly on $RV$ with MSE loss (unstable gradients and vulnerability to outliers).
+
+### D7: Range-Based Robustness Proxies (Parkinson & Garman-Klass)
+- **Decision**: Calculate Parkinson and Garman-Klass 5-day variance alongside close-to-close $RV$ to benchmark robustness against proxy noise.
+- **Rationale**: High/low price extremes provide more efficient estimators of daily diffusion variance than close-to-close returns alone, guarding against false conclusions driven by close-to-close noise.
+- **Alternatives Rejected**: Relying solely on close-to-close proxy without robustness verification.
+
+### D8: Train-Only Robust Scaling (Median & IQR)
+- **Decision**: Feature standardization uses median and IQR computed strictly on the training partition (`2008-03-28` to `2019-12-31`).
+- **Rationale**: Standard mean/variance scaling is vulnerable to extreme market shocks (e.g. 2008 GFC). Fitting scalers on validation or test sets leaks future dispersion parameters (violating Rule R4 and R5).
+- **Alternatives Rejected**: StandardScaler fitted across the full dataset; MinMaxScaler (compresses data if post-2020 extremes exceed pre-2020 peaks).
+

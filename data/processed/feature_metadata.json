@@ -1,0 +1,392 @@
+{
+  "ret_lag0": {
+    "name": "ret_lag0",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag0": {
+    "name": "ret_sq_lag0",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag0": {
+    "name": "ret_abs_lag0",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sign_lag0": {
+    "name": "ret_sign_lag0",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag1": {
+    "name": "ret_lag1",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag1": {
+    "name": "ret_sq_lag1",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag1": {
+    "name": "ret_abs_lag1",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag2": {
+    "name": "ret_lag2",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag2": {
+    "name": "ret_sq_lag2",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag2": {
+    "name": "ret_abs_lag2",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag3": {
+    "name": "ret_lag3",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag3": {
+    "name": "ret_sq_lag3",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag3": {
+    "name": "ret_abs_lag3",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag5": {
+    "name": "ret_lag5",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag5": {
+    "name": "ret_sq_lag5",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag5": {
+    "name": "ret_abs_lag5",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag10": {
+    "name": "ret_lag10",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag10": {
+    "name": "ret_sq_lag10",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag10": {
+    "name": "ret_abs_lag10",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_lag21": {
+    "name": "ret_lag21",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_sq_lag21": {
+    "name": "ret_sq_lag21",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_abs_lag21": {
+    "name": "ret_abs_lag21",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_cum_5d": {
+    "name": "ret_cum_5d",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_cum_10d": {
+    "name": "ret_cum_10d",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "ret_cum_21d": {
+    "name": "ret_cum_21d",
+    "group": "returns",
+    "available_at": "t_close_1530_IST",
+    "description": "Past returns and momentum indicators"
+  },
+  "vol_roll_std_5d": {
+    "name": "vol_roll_std_5d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_ann_5d": {
+    "name": "vol_roll_ann_5d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_past_rv_5d": {
+    "name": "vol_past_rv_5d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_std_10d": {
+    "name": "vol_roll_std_10d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_ann_10d": {
+    "name": "vol_roll_ann_10d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_past_rv_10d": {
+    "name": "vol_past_rv_10d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_std_20d": {
+    "name": "vol_roll_std_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_ann_20d": {
+    "name": "vol_roll_ann_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_past_rv_20d": {
+    "name": "vol_past_rv_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_std_30d": {
+    "name": "vol_roll_std_30d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_ann_30d": {
+    "name": "vol_roll_ann_30d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_past_rv_30d": {
+    "name": "vol_past_rv_30d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_std_60d": {
+    "name": "vol_roll_std_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_roll_ann_60d": {
+    "name": "vol_roll_ann_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_past_rv_60d": {
+    "name": "vol_past_rv_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_ewma_10d": {
+    "name": "vol_ewma_10d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_ewma_20d": {
+    "name": "vol_ewma_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_ewma_60d": {
+    "name": "vol_ewma_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_downside_semivar_20d": {
+    "name": "vol_downside_semivar_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_downside_semivar_60d": {
+    "name": "vol_downside_semivar_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_vol_of_vol_20d": {
+    "name": "vol_vol_of_vol_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_drawdown_20d": {
+    "name": "vol_drawdown_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_drawdown_60d": {
+    "name": "vol_drawdown_60d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_parkinson_5d": {
+    "name": "vol_parkinson_5d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "vol_parkinson_20d": {
+    "name": "vol_parkinson_20d",
+    "group": "volatility",
+    "available_at": "t_close_1530_IST",
+    "description": "Historical rolling standard deviations and semivariances"
+  },
+  "cross_bank_ret_lag0": {
+    "name": "cross_bank_ret_lag0",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_ret_lag1": {
+    "name": "cross_bank_ret_lag1",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_relative_ret_bank": {
+    "name": "cross_relative_ret_bank",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_corr_20d": {
+    "name": "cross_bank_corr_20d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_cov_20d": {
+    "name": "cross_bank_cov_20d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_beta_20d": {
+    "name": "cross_bank_beta_20d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_corr_60d": {
+    "name": "cross_bank_corr_60d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_cov_60d": {
+    "name": "cross_bank_cov_60d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_bank_beta_60d": {
+    "name": "cross_bank_beta_60d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vix_level": {
+    "name": "cross_vix_level",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vix_diff_1d": {
+    "name": "cross_vix_diff_1d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vix_diff_5d": {
+    "name": "cross_vix_diff_5d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vix_log_diff_1d": {
+    "name": "cross_vix_log_diff_1d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vrp_spread_20d": {
+    "name": "cross_vrp_spread_20d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  },
+  "cross_vix_rv_ratio_20d": {
+    "name": "cross_vix_rv_ratio_20d",
+    "group": "cross_asset",
+    "available_at": "t_close_1530_IST",
+    "description": "Cross-asset interactions with Bank NIFTY and India VIX"
+  }
+}

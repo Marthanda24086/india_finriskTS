@@ -22,5 +22,5 @@
 - Test (FROZEN): 2022-01-01 to latest available (~3+ years).
 
 ## 3. Current Phase
-- **Current Phase**: Phase 2 (Features, Targets, and Leakage Tests).
-- **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Data Ingestion, Validation & Quality Reporting).
+- **Current Phase**: Phase 3 (Econometric Baselines: HAR-RV, GARCH, EGARCH).
+- **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Data Ingestion & Validation), Phase 2 (Features, Targets & Leakage Tests).
