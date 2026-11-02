@@ -21,6 +21,7 @@ Logged per Rule R2 (Verify before use). All entries verified as of November 2026
 | `pyarrow` | `>=15.0.0` | 2026-11-02 | Parquet storage backend | Apache 2.0 |
 | `pytest` | `>=8.0.0` | 2026-11-02 | Unit & integration testing | MIT |
 | `ruff` | `>=0.4.0` | 2026-11-02 | Fast Python linting & formatting | MIT |
+| `arch` | `>=7.0.0` (8.0.0 installed) | 2026-11-02 | Econometric GARCH, EGARCH, covariance modeling | NCSA / BSD-compatible |
 
 ## 3. Literature References
 - Patton, A. J. (2011). *Volatility forecast comparison using imperfect volatility proxies*. Journal of Econometrics, 160(1), 246-256. [Verified: QLIKE robustness to noise].
