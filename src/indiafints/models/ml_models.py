@@ -1,12 +1,13 @@
-"""Feature-based machine learning volatility models (Ridge, Lasso, ElasticNet, LightGBM, RF)."""
+"""Feature-based machine learning volatility models (Ridge, Lasso, ElasticNet, LightGBM, RF).
+
+sklearn and lightgbm are imported lazily inside __init__ to avoid SmartAppControl
+DLL-load failures on Windows when the module is imported at collection time by pytest.
+"""
 
 from typing import Any, Literal
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import ElasticNet, Lasso, Ridge
 
 from indiafints.models.base import VolatilityModel
 
@@ -27,6 +28,9 @@ class LinearVolatilityModel(VolatilityModel):
         self.l1_ratio = l1_ratio
         self.random_state = random_state
         self.epsilon = epsilon
+
+        # Lazy imports to avoid SmartAppControl DLL-load failures on Windows
+        from sklearn.linear_model import ElasticNet, Lasso, Ridge  # noqa: PLC0415
 
         if self.model_type == "ridge":
             self.model = Ridge(alpha=self.alpha, random_state=self.random_state)
@@ -116,6 +120,10 @@ class TreeVolatilityModel(VolatilityModel):
         self.colsample_bytree = colsample_bytree
         self.random_state = random_state
         self.epsilon = epsilon
+
+        # Lazy imports to avoid SmartAppControl DLL-load failures on Windows
+        import lightgbm as lgb  # noqa: PLC0415
+        from sklearn.ensemble import RandomForestRegressor  # noqa: PLC0415
 
         if self.model_type == "lightgbm":
             self.model = lgb.LGBMRegressor(

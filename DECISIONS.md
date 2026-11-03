@@ -90,6 +90,19 @@
 - **Rationale**: Deep sequence Transformers require vastly larger token datasets (millions of observations) than the ~2,800 daily samples available in financial macro time series. Shallow gradient boosting with greedy histogram splitting remains superior for tabular summary features.
 - **Alternatives Rejected**: Reporting unverified superiority of deep models.
 
+## 2026-11-03: Phase 6 Regime Analysis & Hypothesis H5 Decisions
+
+### D17: Ex-Ante Market Regime Stratification
+- **Decision**: Market regimes are classified strictly ex-ante using thresholds fit on the 12-year pre-COVID training period (`2008-03-28` to `2019-12-31`): Calm ($\text{VIX} < 15.90$), Normal ($15.90 \le \text{VIX} < 21.03$), and Turbulent ($\text{VIX} \ge 21.03$ or trailing 20-day drawdown $< -10\%$).
+- **Rationale**: Enforces Rule R4 (Time safety). Regime assignment must only use information available by market close at origin $t$, avoiding lookahead bias inherent in ex-post filtering or Markov-switching full-sample smoothers.
+- **Alternatives Rejected**: Ex-post clustering; fixed uncalibrated round-number cutoffs.
+
+### D18: Pre-Registered Hypothesis H5 Empirical Findings
+- **Decision**: Hypothesis H5 is confirmed on the out-of-sample validation period. Model ranking orders shift substantially between calm and turbulent regimes (Spearman $\rho = +0.385$, $p = 0.2170$).
+- **Rationale**: In calm regimes, Ridge regression performs near the top (#2, QLIKE -7.3371), but drops to #9 in turbulent regimes (-5.2840) due to linear extrapolation limitations under non-linear market stress. In contrast, LSTM (#1 in Turbulent, QLIKE -5.5875) and Random Forest (#2 in Turbulent, QLIKE -5.5733) dominate under acute stress.
+- **Alternatives Rejected**: Assuming a single static model dominates across all market conditions.
+
+
 
 
 

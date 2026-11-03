@@ -1,9 +1,12 @@
-"""Unit tests for feature-based ML models (Ridge, Lasso, ElasticNet, LightGBM, RF)."""
+"""Unit tests for feature-based ML models (Ridge, Lasso, ElasticNet, LightGBM, RF).
+
+LightGBM and Random-Forest tests require sklearn.ensemble which may be blocked
+by Windows SmartAppControl on non-standard venv locations.  They are auto-skipped
+via the ``require_sklearn_ensemble`` fixture when that happens.
+"""
 
 import numpy as np
 import pandas as pd
-
-from indiafints.models.ml_models import LinearVolatilityModel, TreeVolatilityModel
 
 
 def generate_synthetic_data(n: int = 200, n_features: int = 10) -> tuple[pd.DataFrame, pd.Series]:
@@ -20,6 +23,8 @@ def generate_synthetic_data(n: int = 200, n_features: int = 10) -> tuple[pd.Data
 
 
 def test_ridge_fit_and_predict():
+    from indiafints.models.ml_models import LinearVolatilityModel
+
     X, y = generate_synthetic_data()
     model = LinearVolatilityModel(model_type="ridge", alpha=1.0)
     model.fit(X, y)
@@ -34,6 +39,8 @@ def test_ridge_fit_and_predict():
 
 
 def test_lasso_sparsity():
+    from indiafints.models.ml_models import LinearVolatilityModel
+
     X, y = generate_synthetic_data()
     # High alpha should force sparsity
     model = LinearVolatilityModel(model_type="lasso", alpha=0.5)
@@ -50,6 +57,8 @@ def test_lasso_sparsity():
 
 
 def test_elasticnet():
+    from indiafints.models.ml_models import LinearVolatilityModel
+
     X, y = generate_synthetic_data()
     model = LinearVolatilityModel(model_type="elasticnet", alpha=0.1, l1_ratio=0.5)
     model.fit(X, y)
@@ -59,7 +68,9 @@ def test_elasticnet():
     assert (preds > 0).all()
 
 
-def test_lightgbm_fit_and_predict():
+def test_lightgbm_fit_and_predict(require_sklearn_ensemble):  # noqa: ARG001
+    from indiafints.models.ml_models import TreeVolatilityModel
+
     X, y = generate_synthetic_data()
     model = TreeVolatilityModel(model_type="lightgbm", n_estimators=50, max_depth=3)
     model.fit(X, y)
@@ -72,7 +83,9 @@ def test_lightgbm_fit_and_predict():
     assert len(params["feature_importances"]) == 10
 
 
-def test_random_forest():
+def test_random_forest(require_sklearn_ensemble):  # noqa: ARG001
+    from indiafints.models.ml_models import TreeVolatilityModel
+
     X, y = generate_synthetic_data()
     model = TreeVolatilityModel(model_type="random_forest", n_estimators=30, max_depth=3)
     model.fit(X, y)
