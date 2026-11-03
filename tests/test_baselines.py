@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from indiafints.models.evaluation import diebold_mariano_test, evaluate_forecasts
-from indiafints.models.garch import GarchBaselineModel
+from indiafints.models.garch import GarchBaselineModel, GJRGarchModel
 from indiafints.models.har import HarRvModel
 
 
@@ -80,6 +80,19 @@ def test_egarch_baseline():
     assert (preds > 0).all()
     params = model.get_params()
     assert params["model_type"] == "EGARCH"
+
+
+def test_gjr_garch_baseline():
+    rets = generate_synthetic_returns(250)
+    model = GJRGarchModel(dist="StudentsT", p=1, q=1, horizon=5)
+    model.fit(rets)
+    preds = model.predict(rets)
+
+    assert len(preds) == len(rets)
+    assert (preds > 0).all()
+    params = model.get_params()
+    assert params["model_type"] == "GJR-GARCH"
+    assert "gamma[1]" in params["params"]
 
 
 def test_evaluate_forecasts():

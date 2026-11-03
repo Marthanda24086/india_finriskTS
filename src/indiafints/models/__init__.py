@@ -2,7 +2,7 @@
 
 from indiafints.models.base import VolatilityModel
 from indiafints.models.evaluation import diebold_mariano_test, evaluate_forecasts
-from indiafints.models.garch import GarchBaselineModel
+from indiafints.models.garch import GarchBaselineModel, GJRGarchModel
 from indiafints.models.har import HarRvModel
 
 # Lazy/conditional exports for ML and Deep models to ensure modularity
@@ -10,6 +10,7 @@ __all__ = [
     "VolatilityModel",
     "HarRvModel",
     "GarchBaselineModel",
+    "GJRGarchModel",
     "evaluate_forecasts",
     "diebold_mariano_test",
     "LinearVolatilityModel",
