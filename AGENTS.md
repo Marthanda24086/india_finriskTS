@@ -21,8 +21,8 @@
 - Validation: 2020-01-01 to 2021-12-31 (2 years, COVID shock & recovery).
 - Test (FROZEN): 2022-01-01 to latest available (~3+ years).
 
-## 3. Current Phase
-- **Current Phase**: Phase 8 (Final Research Synthesis & System Audit).
+## 3. Project Status
+- **Current Status**: All Phases Complete (Phase 0 through Phase 8).
 - **Completed Phases**:
   - Phase 0 (Repo Setup, Environment & Configs)
   - Phase 1 (Data Ingestion, Verification, Quality Audit & EDA)
@@ -32,3 +32,4 @@
   - Phase 5 (Deep Sequence Models: LSTM, PatchTST, iTransformer)
   - Phase 6 (Regime Analysis & Conditional Model Evaluation)
   - Phase 7 (Uncertainty Calibration, Conformal Prediction & Risk Backtesting)
+  - Phase 8 (Final Research Synthesis & System Audit)

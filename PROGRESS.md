@@ -9,7 +9,7 @@
 - **Phase 5 (Deep Sequence Models: LSTM, PatchTST, iTransformer)**: COMPLETED (Tagged `phase-5`)
 - **Phase 6 (Regime Analysis & Hypothesis H5)**: COMPLETED (Tagged `phase-6`)
 - **Phase 7 (Uncertainty Calibration, Conformal Intervals & VaR/ES)**: COMPLETED (Tagged `phase-7`)
-- **Phase 8 (Final Synthesis Report & Production Artifacts)**: READY TO START
+- **Phase 8 (Final Synthesis Report & Production Artifacts)**: COMPLETED (Tagged `phase-8`)
 
 ## Phase Status Summary
 - [x] Architecture design & implementation plan approved
@@ -37,7 +37,7 @@
 - [x] Phase 7: Hypothesis H6 confirmed (Rolling conformal maintains nominal coverage: 90.1% at 90%, 95.0% at 95%, 99.4% at 99% across Calm, Normal, Turbulent regimes)
 - [x] Phase 7: Risk backtesting (VaR/Expected Shortfall, Kupiec POF & Christoffersen CC tests)
 - [x] Phase 7: Hypothesis H7 partially rejected (Gaussian VaR is excessively conservative, under-violating on 2022-2026 test period)
-- [ ] Phase 8: Final synthesis report (`reports/FINAL_REPORT.md`), final verification, and git repository tagging
+- [x] Phase 8: Final synthesis report (`reports/FINAL_REPORT.md`), sources register verification (`docs/sources.md`), and Phase 8 git tag.
 
-## Next Step
-Proceed to Phase 8: Comprehensive final research synthesis report (`reports/FINAL_REPORT.md`), `docs/sources.md` audit, and Phase 8 closure.
+## Project Conclusion
+All eight research phases (Phases 0 through 8) are fully executed, verified, and complete. All pre-registered hypotheses H1–H7 have been rigorously tested with empirical data, exact statistical metrics, and zero data leakage.
