@@ -1,4 +1,4 @@
-.PHONY: setup check test lint format download validate clean
+.PHONY: setup check test lint format download validate features baselines ml deep regimes uncertainty figures predict clean
 
 setup:
 	uv venv --python 3.12 .venv
@@ -22,6 +22,30 @@ download:
 
 validate:
 	uv run python scripts/validate_data.py --config configs/data.yaml
+
+features:
+	uv run python scripts/build_features.py --config configs/features.yaml
+
+baselines:
+	uv run python scripts/run_baselines.py
+
+ml:
+	uv run python scripts/run_ml_experiments.py
+
+deep:
+	uv run python scripts/run_deep_experiments.py
+
+regimes:
+	uv run python scripts/run_regime_experiments.py
+
+uncertainty:
+	uv run python scripts/run_uncertainty_experiments.py
+
+figures:
+	uv run python scripts/generate_phase7_figures.py
+
+predict:
+	uv run python scripts/predict_live.py
 
 clean:
 	rm -rf .pytest_cache .ruff_cache build dist *.egg-info
