@@ -82,9 +82,9 @@ class NPUMonitor:
             if "VitisAIExecutionProvider" in providers:
                 ep_active = True
                 provider_name = "VitisAIExecutionProvider"
-            elif "DirectMLExecutionProvider" in providers:
+            elif "DmlExecutionProvider" in providers or "DirectMLExecutionProvider" in providers:
                 ep_active = True
-                provider_name = "DirectMLExecutionProvider"
+                provider_name = "DmlExecutionProvider"
             else:
                 unsupported.append(
                     f"ONNX Runtime installed ({ort.__version__}) but lacks VitisAI/DirectML execution provider."
