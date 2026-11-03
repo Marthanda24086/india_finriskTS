@@ -1,0 +1,10 @@
+Component,Device,Samples,Duration_s,RAM_MB,Throughput_ops_per_s
+Data Loading (Train+Val+Test Parquet),CPU,4554,0.0389,102.9,117019.2
+Feature Generation (65 feats),CPU,4619,0.0087,133.3,528217.7
+HAR-RV (Fit + Predict),CPU,4056,0.0043,241.2,272948.9
+"GARCH(1,1)-t (Fit + Predict)",CPU,3367,0.0402,242.5,12390.6
+"EGARCH(1,1)-t (Fit + 100 Sim Predicts)",CPU,2969,0.0552,244.0,1812.8
+"LightGBM (200 Trees, 65 feats)",CPU,4056,0.0643,262.1,18454.1
+LSTM Volatility Net (25 epochs),CPU (8 threads),71725,11.8436,940.1,6056.0
+Rolling Conformal Inference (W=252),CPU,1187,0.0564,940.4,21030.4
+VaR / ES Kupiec & CC Backtest,CPU,1187,0.000142,940.5,8366225.0

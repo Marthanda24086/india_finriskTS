@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-11-03T21:45:00+05:30",
+  "system": {
+    "os_name": "Microsoft Windows 11 Pro for Workstations",
+    "os_version": "10.0.26300",
+    "os_build": 26300,
+    "os_architecture": "64-bit",
+    "total_physical_ram_gb": 16.0,
+    "disk_d_free_gb": 389.94,
+    "disk_c_free_gb": 305.85
+  },
+  "cpu": {
+    "model": "AMD Ryzen AI 7 350 w/ Radeon 860M",
+    "architecture": "Zen 5 / Zen 5c (x86_64)",
+    "physical_cores": 8,
+    "logical_threads": 16,
+    "max_clock_mhz": 2000,
+    "l2_cache_kb": 8192,
+    "l3_cache_kb": 16384,
+    "simd_extensions_found": ["X86_V2", "X86_V3", "AVX2", "AVX512F"],
+    "blas_backend": "scipy-openblas (OpenBLAS 0.3.34)",
+    "default_openblas_threads": 16
+  },
+  "gpu_nvidia": {
+    "detected": true,
+    "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "architecture": "Blackwell (Compute Capability 12.0 / sm_120)",
+    "vram_total_mib": 8150.56,
+    "vram_available_mib": 8150.56,
+    "driver_version": "592.82",
+    "cuda_driver_supported": "13.1",
+    "cuda_wddm_mode": true,
+    "tensor_cores_present": true,
+    "current_pytorch_build": "2.14.1+cu126",
+    "pytorch_cuda_compatible_without_warning": false,
+    "pytorch_cuda_warning": "GPU compute capability 12.0 exceeds cu126 build max CC 9.0; CUDA 13.0+ build required for native sm_120 SASS kernels"
+  },
+  "gpu_amd_integrated": {
+    "detected": true,
+    "name": "AMD Radeon(TM) 860M Graphics",
+    "driver_version": "32.0.22042.8003",
+    "architecture": "RDNA 3.5",
+    "provider": "Advanced Micro Devices, Inc."
+  },
+  "npu_amd": {
+    "detected": true,
+    "device_name": "NPU Compute Accelerator Device",
+    "driver_version": "32.0.203.329",
+    "driver_provider": "AMD",
+    "pnp_class": "ComputeAccelerator",
+    "pci_device_id": "PCI\\VEN_1022&DEV_17F0",
+    "architecture": "AMD XDNA 2 Neural Processing Unit",
+    "rated_peak_tops": 50,
+    "windows_copilot_plus_compatible": true,
+    "onnxruntime_installed": false,
+    "vitis_ai_ep_installed": false
+  },
+  "software_environment": {
+    "python_runtime": "3.12.13 (CPython x86_64 MSC v.1944)",
+    "pytorch_version": "2.14.1+cu126",
+    "numpy_version": "2.4.2",
+    "pandas_version": "3.0.1",
+    "scipy_version": "1.17.1",
+    "lightgbm_version": "4.7.0",
+    "scikit_learn_version": "1.9.1",
+    "arch_version": "8.0.0",
+    "smart_app_control_active": true,
+    "smart_app_control_impact": "Blocks Cython _binning.pyd in non-standard paths; requires lazy imports and conftest guards"
+  }
+}
