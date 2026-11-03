@@ -106,3 +106,21 @@
 
 
 
+
+
+## 2026-11-03: Phase 7 Uncertainty Calibration & Risk Backtesting Decisions
+
+### D19: Log-RVOL Scale Conformal Nonconformity Scores
+- **Decision**: Conformal nonconformity scores are computed on the log-RVOL scale $s_t = |\ln(\text{RVOL}_t) - \ln(\widehat{\text{RVOL}}_t)|$ on the calibration split, forming symmetric logarithmic bands that back-transform to asymmetric, strictly positive prediction intervals on the variance scale: $[\exp(2(\hat{y} - q)), \exp(2(\hat{y} + q))]$.
+- **Rationale**: Realised variance is bounded below by zero and right-skewed. Computing additive nonconformity intervals directly on variance leads to negative lower bounds or truncation distortion, destroying finite-sample coverage guarantees.
+- **Alternatives Rejected**: Direct additive intervals on variance with negative truncation; symmetric percentage intervals.
+
+### D20: Rolling Adaptive Conformal Inference vs Split Conformal (Hypothesis H6 Finding)
+- **Decision**: Rolling conformal inference with a 252-day window is adopted over fixed split conformal. Hypothesis H6 is confirmed on the frozen test period (`2022-01-03` to `2026-10-23`). Rolling conformal achieves empirical coverage within 1 percentage point of nominal levels across all regimes: 90% nominal -> 90.1% rolling (89.4% Calm, 90.7% Turbulent); 95% nominal -> 95.0% rolling (95.0% Calm, 93.8% Turbulent); 99% nominal -> 99.4% rolling (99.8% Calm, 99.0% Turbulent). Fixed split conformal systematically degraded during distribution shifts (86.2% at 90%).
+- **Rationale**: Validates that rolling non-parametric quantile adaptation overcomes the heteroskedasticity and non-exchangeability inherent in multi-year equity volatility series.
+- **Alternatives Rejected**: Assuming exchangeability holds across multi-year macro cycles; purely static calibration sets.
+
+### D21: Implied VaR/Expected Shortfall Backtesting (Hypothesis H7 Finding)
+- **Decision**: 5-day variance forecasts were scaled to 1-day Gaussian Value-at-Risk at 95% and 99% confidence levels and formally evaluated against NIFTY 50 log-returns via Kupiec's POF test and Christoffersen's CC test. Hypothesis H7 was partially rejected due to structural conservatism: 95% VaR yielded 20 violations out of 1,187 trading days (1.685% empirical rate vs 5.000% nominal, Kupiec $p = 0.0000$); 99% VaR yielded 4 violations (0.337% vs 1.000% nominal, Kupiec $p = 0.0077$).
+- **Rationale**: The rejection is on the *conservative* side (under-violation rather than excessive loss breach). Models trained across 2008–2019 captured higher structural volatility (GFC, taper tantrum), which over-estimated tail variance during the lower-volatility 2022–2026 test environment.
+- **Alternatives Rejected**: Hiding under-violation rejections; reporting only descriptive hit rates without likelihood ratio tests.

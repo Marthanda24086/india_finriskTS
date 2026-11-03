@@ -22,5 +22,13 @@
 - Test (FROZEN): 2022-01-01 to latest available (~3+ years).
 
 ## 3. Current Phase
-- **Current Phase**: Phase 6 (Regime Analysis & Conditional Model Evaluation).
-- **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Data Ingestion & Validation), Phase 2 (Features, Targets & Leakage Tests), Phase 3 (Econometric Baselines), Phase 4 (Feature-Based Machine Learning Models), Phase 5 (Deep Sequence Models).
+- **Current Phase**: Phase 8 (Final Research Synthesis & System Audit).
+- **Completed Phases**:
+  - Phase 0 (Repo Setup, Environment & Configs)
+  - Phase 1 (Data Ingestion, Verification, Quality Audit & EDA)
+  - Phase 2 (Features, Targets & Non-Negotiable Leakage Tests)
+  - Phase 3 (Econometric Baselines: HAR-RV, GARCH, EGARCH)
+  - Phase 4 (Feature-Based Machine Learning Models: Ridge, Lasso, ElasticNet, RF, LightGBM)
+  - Phase 5 (Deep Sequence Models: LSTM, PatchTST, iTransformer)
+  - Phase 6 (Regime Analysis & Conditional Model Evaluation)
+  - Phase 7 (Uncertainty Calibration, Conformal Prediction & Risk Backtesting)
