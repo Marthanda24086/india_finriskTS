@@ -227,7 +227,12 @@ ax.text(
     fontsize=9.5,
     verticalalignment="bottom",
     horizontalalignment="right",
-    bbox={"boxstyle": "round,pad=0.5", "facecolor": "#f7f7f7", "edgecolor": "#cccccc", "alpha": 0.9},
+    bbox={
+        "boxstyle": "round,pad=0.5",
+        "facecolor": "#f7f7f7",
+        "edgecolor": "#cccccc",
+        "alpha": 0.9,
+    },
 )
 
 plt.tight_layout()

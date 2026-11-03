@@ -1,4 +1,4 @@
-.PHONY: setup check test lint format download validate features baselines ml deep regimes uncertainty figures predict clean
+.PHONY: setup check test lint format download validate features baselines ml deep regimes uncertainty figures predict benchmark-hardware dashboard clean
 
 setup:
 	uv venv --python 3.12 .venv
@@ -46,6 +46,13 @@ figures:
 
 predict:
 	uv run python scripts/predict_live.py
+
+benchmark-hardware:
+	uv run python scripts/benchmark_nvidia_gpu.py
+	uv run python scripts/benchmark_amd_npu.py
+
+dashboard:
+	uv run streamlit run dashboard/app.py
 
 clean:
 	rm -rf .pytest_cache .ruff_cache build dist *.egg-info
