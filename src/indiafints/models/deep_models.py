@@ -1,4 +1,29 @@
-"""Deep sequence models (LSTM, PatchTST, iTransformer) implemented in PyTorch."""
+"""Deep sequence models (LSTM, PatchTST, iTransformer) implemented in PyTorch.
+
+GPU Acceleration Notes
+----------------------
+When a CUDA device with compute capability >= 8.0 (Ampere/Hopper/Blackwell) is
+available, three hardware-level speedups are enabled automatically:
+
+1. **TF32**: On Ampere+ GPUs, CUDA matrix-multiply units support TF32 arithmetic
+   (10-bit mantissa), which gives ~3–8× throughput vs FP32 with negligible
+   numerical difference for training. Enabled via:
+       torch.backends.cuda.matmul.allow_tf32 = True
+       torch.backends.cudnn.allow_tf32 = True
+
+2. **Automatic Mixed Precision (AMP)**: The forward pass runs in float16 (or
+   bfloat16 on Ampere), reducing VRAM bandwidth by 2× and enabling Tensor Core
+   utilisation at 16-bit precision. The GradScaler prevents gradient underflow
+   by scaling losses before backward() and unscaling before the optimiser step.
+   If the GPU is float16 unsafe (e.g. CC < 7.5), AMP falls back gracefully to
+   FP32 without error.
+
+3. **pin_memory + non_blocking**: DataLoader pre-pins batches in page-locked
+   host RAM, then streams them to GPU asynchronously (DMA), overlapping data
+   transfer with compute.
+"""
+
+from __future__ import annotations
 
 from typing import Any, Literal
 
@@ -10,9 +35,51 @@ from torch.utils.data import DataLoader, Dataset
 
 from indiafints.models.base import VolatilityModel
 
-# Optimize CPU intra-op thread count for high-core laptops
-if torch.get_num_threads() < 8:
-    torch.set_num_threads(8)
+# ── GPU global config ──────────────────────────────────────────────────────────
+# Allow TF32 on Ampere+ (CC 8.0+) and Blackwell (CC 12.0).
+# TF32 is a pure hardware decision — numerics remain effectively FP32 for
+# typical ML loss curves; the mantissa is 10-bit instead of 23-bit.
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+
+# Do NOT set torch.set_num_threads() here unconditionally — that's handled by
+# ResourceManager.  We only clamp upward if somehow the system left it at 1.
+if torch.get_num_threads() < 2:  # pragma: no cover
+    torch.set_num_threads(2)
+
+
+def is_cuda_executable() -> bool:
+    """Check if CUDA is both available and actually executable on this GPU.
+
+    Returns True only if a real CUDA tensor op succeeds without raising.
+    torch.cuda.is_available() alone is insufficient for Blackwell/cc12 with a
+    cu126 wheel — it returns True but ops immediately raise AcceleratorError.
+    """
+    if not torch.cuda.is_available():
+        return False
+    try:
+        _ = torch.zeros(1, device="cuda") + 1
+        return True
+    except Exception:
+        return False
+
+
+def _amp_dtype(device: str) -> torch.dtype:
+    """Select the best AMP dtype for the detected device.
+
+    - CUDA CC >= 8.0 (Ampere/Hopper/Blackwell): bfloat16 (superior numerical
+      range, no GradScaler needed, supported by Tensor Cores).
+    - CUDA CC 7.5 (Turing / T4): float16.
+    - CPU: bfloat16 (torch >= 2.0 has native bfloat16 AMP on CPU via MKLDNN).
+    - Anything else: float32 (AMP disabled).
+    """
+    if device.startswith("cuda") and torch.cuda.is_available():
+        cc_major = torch.cuda.get_device_capability(0)[0]
+        if cc_major >= 8:
+            return torch.bfloat16
+        elif cc_major >= 7:
+            return torch.float16
+    return torch.float32
 
 
 class SequenceDataset(Dataset):
@@ -199,19 +266,25 @@ class iTransformerVolatilityNet(nn.Module):
         return out.squeeze(-1)
 
 
-def is_cuda_executable() -> bool:
-    """Check if CUDA is both available and actually executable on this hardware architecture."""
-    if not torch.cuda.is_available():
-        return False
-    try:
-        _ = torch.zeros(1, device="cuda") + 1
-        return True
-    except Exception:
-        return False
-
-
 class DeepVolatilityModel(VolatilityModel):
-    """PyTorch wrapper integrating LSTM, PatchTST, and iTransformer with device auto-detection."""
+    """PyTorch wrapper integrating LSTM, PatchTST, and iTransformer.
+
+    Device Selection
+    ----------------
+    If ``device=None`` (default), the model auto-detects:
+    - CUDA is tried first via ``is_cuda_executable()`` (not just
+      ``is_available()``) to guard against kernel incompatibility on
+      Blackwell/cc12 GPUs with older torch wheels.
+    - Falls back to CPU if CUDA is unavailable or raises.
+
+    AMP Strategy
+    ------------
+    On CUDA CC >= 8.0 (Ampere/Blackwell): bfloat16 autocast.
+    On CUDA CC 7.5 (Turing): float16 autocast + GradScaler.
+    On CPU or CC < 7.5: no AMP (FP32 throughout).
+
+    The ``use_amp`` flag can force-disable AMP at construction time.
+    """
 
     def __init__(
         self,
@@ -224,6 +297,7 @@ class DeepVolatilityModel(VolatilityModel):
         device: str | None = None,
         seed: int = 42,
         epsilon: float = 1e-8,
+        use_amp: bool = True,
     ) -> None:
         self.architecture = architecture.lower()
         self.lookback = lookback
@@ -231,12 +305,23 @@ class DeepVolatilityModel(VolatilityModel):
         self.batch_size = batch_size
         self.learning_rate = learning_rate
         self.weight_decay = weight_decay
+        self.seed = seed
+        self.epsilon = epsilon
+        self.use_amp = use_amp
+
+        # Device selection
         if device is not None:
             self.device = device
         else:
             self.device = "cuda" if is_cuda_executable() else "cpu"
-        self.seed = seed
-        self.epsilon = epsilon
+
+        # AMP dtype selection: bfloat16 on Ampere+, float16 on Turing, float32 elsewhere
+        self._amp_dtype = _amp_dtype(self.device)
+        self._amp_enabled = use_amp and (self._amp_dtype != torch.float32)
+
+        # float16 on CC 7.5 requires GradScaler to avoid underflow; bfloat16 does not
+        self._use_scaler = self._amp_enabled and (self._amp_dtype == torch.float16)
+        self._scaler: torch.cuda.amp.GradScaler | None = None
 
         self.net: nn.Module | None = None
         self.smearing_factor: float = 1.0
@@ -268,7 +353,7 @@ class DeepVolatilityModel(VolatilityModel):
         else:
             raise ValueError(f"Unknown deep architecture: {self.architecture}")
 
-    def fit(self, X: pd.DataFrame | pd.Series, y: pd.Series) -> "DeepVolatilityModel":
+    def fit(self, X: pd.DataFrame | pd.Series, y: pd.Series) -> DeepVolatilityModel:
         if isinstance(X, pd.Series):
             X_df = X.to_frame()
         else:
@@ -280,7 +365,16 @@ class DeepVolatilityModel(VolatilityModel):
         y_vec = clean_df["target"].values
 
         dataset = SequenceDataset(X_mat, y_vec, lookback=self.lookback)
-        loader = DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
+
+        # pin_memory only helps when device is CUDA (avoids a redundant page-lock on CPU)
+        use_pin = self.device.startswith("cuda")
+        loader = DataLoader(
+            dataset,
+            batch_size=self.batch_size,
+            shuffle=True,
+            pin_memory=use_pin,
+            num_workers=0,  # Windows multiprocessing with DataLoader is unreliable; keep 0
+        )
 
         self.net = self._build_network(input_dim=X_mat.shape[1]).to(self.device)
         optimizer = torch.optim.Adam(
@@ -290,18 +384,39 @@ class DeepVolatilityModel(VolatilityModel):
         )
         criterion = nn.MSELoss()
 
+        # Initialise GradScaler only when float16 AMP is active
+        if self._use_scaler:
+            self._scaler = torch.cuda.amp.GradScaler()
+
         self.net.train()
         for _epoch in range(self.epochs):
             epoch_loss = 0.0
             for batch_x, batch_y in loader:
-                batch_x = batch_x.to(self.device)
-                batch_y = batch_y.to(self.device)
-                optimizer.zero_grad()
-                pred = self.net(batch_x)
-                loss = criterion(pred, batch_y)
-                loss.backward()
-                nn.utils.clip_grad_norm_(self.net.parameters(), max_norm=1.0)
-                optimizer.step()
+                # non_blocking=True overlaps CPU->GPU DMA with previous kernel execution
+                batch_x = batch_x.to(self.device, non_blocking=use_pin)
+                batch_y = batch_y.to(self.device, non_blocking=use_pin)
+
+                optimizer.zero_grad(set_to_none=True)  # faster than zero_grad()
+
+                with torch.amp.autocast(
+                    device_type=self.device.split(":")[0],
+                    dtype=self._amp_dtype,
+                    enabled=self._amp_enabled,
+                ):
+                    pred = self.net(batch_x)
+                    loss = criterion(pred, batch_y)
+
+                if self._use_scaler and self._scaler is not None:
+                    self._scaler.scale(loss).backward()
+                    self._scaler.unscale_(optimizer)
+                    nn.utils.clip_grad_norm_(self.net.parameters(), max_norm=1.0)
+                    self._scaler.step(optimizer)
+                    self._scaler.update()
+                else:
+                    loss.backward()
+                    nn.utils.clip_grad_norm_(self.net.parameters(), max_norm=1.0)
+                    optimizer.step()
+
                 epoch_loss += loss.item() * len(batch_y)
             self.train_history.append(epoch_loss / len(dataset))
 
@@ -312,8 +427,13 @@ class DeepVolatilityModel(VolatilityModel):
         with torch.no_grad():
             for batch_x, _ in eval_loader:
                 batch_x = batch_x.to(self.device)
-                preds = self.net(batch_x)
-                in_sample_preds.extend(preds.cpu().numpy())
+                with torch.amp.autocast(
+                    device_type=self.device.split(":")[0],
+                    dtype=self._amp_dtype,
+                    enabled=self._amp_enabled,
+                ):
+                    preds = self.net(batch_x)
+                in_sample_preds.extend(preds.cpu().float().numpy())
 
         # Align with targets starting from lookback - 1
         y_aligned = y_vec[self.lookback - 1 :]
@@ -347,8 +467,13 @@ class DeepVolatilityModel(VolatilityModel):
         with torch.no_grad():
             for batch_x in loader:
                 batch_x = batch_x.to(self.device)
-                pred = self.net(batch_x)
-                preds_list.extend(pred.cpu().numpy())
+                with torch.amp.autocast(
+                    device_type=self.device.split(":")[0],
+                    dtype=self._amp_dtype,
+                    enabled=self._amp_enabled,
+                ):
+                    pred = self.net(batch_x)
+                preds_list.extend(pred.cpu().float().numpy())
 
         # Prepend initial lookback rows with median prediction
         log_preds = np.array(preds_list)
@@ -366,6 +491,9 @@ class DeepVolatilityModel(VolatilityModel):
             "architecture": self.architecture,
             "lookback": self.lookback,
             "epochs": self.epochs,
+            "device": self.device,
+            "amp_enabled": self._amp_enabled,
+            "amp_dtype": str(self._amp_dtype),
             "smearing_factor": self.smearing_factor,
             "final_train_loss": self.train_history[-1] if self.train_history else None,
         }

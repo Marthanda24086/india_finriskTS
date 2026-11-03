@@ -1,0 +1,7 @@
+architecture,device,amp,runtime_seconds,speedup_vs_cpu,peak_ram_mb,peak_vram_mb,val_qlike,val_rmse_vol
+lstm,CPU,False,9.6996,1.0,958.9,0.0,-6.275,0.0173
+lstm,CUDA (RTX 5060),True,10.6474,0.91,2025.7,85.5,-6.2813,0.0172
+patchtst,CPU,False,195.9336,1.0,2079.0,0.0,-6.2627,0.0169
+patchtst,CUDA (RTX 5060),True,18.3775,10.66,2101.5,242.1,-6.2812,0.0167
+itransformer,CPU,False,50.5068,1.0,2087.0,0.0,-6.2062,0.0261
+itransformer,CUDA (RTX 5060),True,14.9692,3.37,2087.6,74.4,-6.2374,0.0176
