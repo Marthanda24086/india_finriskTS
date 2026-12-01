@@ -1,0 +1,38 @@
+%% IndiaFinTS-Risk — model families, the shared evaluation path, and the
+%% phases that consume each. Mirrors reports/tables/*.md.
+flowchart LR
+    subgraph ECON["Phase 3 — econometric"]
+        H1["HarRvModel<br/>variance + log mode<br/>Duan smearing"]
+        H2["GarchBaselineModel<br/>GARCH(1,1)-t<br/>EGARCH(1,1)-t (simulation)"]
+        H3["GJRGarchModel<br/>implemented, not in any run"]
+    end
+    subgraph ML["Phase 4 — feature-based"]
+        M1["LinearVolatilityModel<br/>Ridge / Lasso / ElasticNet"]
+        M2["TreeVolatilityModel<br/>RandomForest / LightGBM"]
+    end
+    subgraph DL["Phase 5 — sequence"]
+        D1["LSTMVolatilityNet<br/>2 layers, H=48, lookback 30"]
+        D2["PatchTSTVolatilityNet<br/>patch transformer, channel-mixing head"]
+        D3["iTransformerVolatilityNet<br/>variates as tokens"]
+    end
+    subgraph UNC["Phase 7 — uncertainty"]
+        U1["SplitConformalPredictor"]
+        U2["RollingConformalPredictor<br/>W = 252"]
+        U3["compute_var_es<br/>Kupiec POF / Christoffersen CC"]
+    end
+    REG["RegimeDetector<br/>train-quantile VIX + drawdown"] --> REG2["evaluate_regimes<br/>per-regime QLIKE ranking"]
+
+    DATA["data/processed/*"] --> ECON
+    DATA --> ML
+    DATA --> DL
+    ECON --> EVAL
+    ML --> EVAL
+    DL --> EVAL
+    EVAL["models/evaluation.py<br/>evaluate_forecasts (QLIKE, MSE, MAE, RMSE)<br/>compute_loss_series<br/>diebold_mariano_test (Newey-West, q=4)"]
+    EVAL --> REPS["reports/tables/*.md<br/>reports/figures/*.png"]
+    EVAL --> RUNS["runs/*_validation_preds.parquet"]
+    RUNS --> REG
+    RUNS --> UNC
+    EVAL --> LIVE["scripts/predict_live.py<br/>point + 3 conformal bands + VaR/ES + regime"]
+    UNC --> LIVE
+    style H3 stroke-dasharray: 5 5

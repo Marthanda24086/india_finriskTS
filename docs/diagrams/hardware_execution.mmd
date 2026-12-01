@@ -1,0 +1,20 @@
+%% IndiaFinTS-Risk — device selection and the measured outcome per device.
+%% Numbers are from reports/optimization/*.csv (2026-11-03, this laptop).
+flowchart TD
+    START["Workload arrives"] --> Q1{"Rows × features<br/>large enough to amortise<br/>kernel launch?"}
+    Q1 -->|"no — 2.9k × 65"| CPU["CPU, 8 threads<br/>ExecutionPolicy.max_cpu_threads = 8"]
+    Q1 -->|"yes — sequence models"| Q2{"torch.cuda<br/>executable?<br/>is_cuda_executable()"}
+    Q2 -->|"false (cu126 wheel)"| CPU
+    Q2 -->|"true, CC 12.0"| GPU["RTX 5060, BF16 autocast<br/>batch 32"]
+    Q1 -->|"ONNX graph exists"| Q3{"which EP?"}
+    Q3 -->|"CPUExecutionProvider"| ORTCP["ORT CPU<br/>0.085 ms / batch 498"]
+    Q3 -->|"DmlExecutionProvider"| DML["DirectML<br/>1.713 ms / batch 498"]
+    Q3 -.->|"VitisAIExecutionProvider<br/>NOT INSTALLED"| NPU["NPU — unverified"]
+
+    CPU --> R1["measured: 1→16 thread scaling<br/>best at 8 (0.1072 s)<br/>16 threads 40% slower"]
+    GPU --> R2["PatchTST 10.66× faster<br/>iTransformer 3.37×<br/>LSTM 0.91× — slower than CPU"]
+    ORTCP --> R3["QLIKE -6.2746<br/>(identical to DirectML)"]
+    DML --> R3
+    style NPU stroke-dasharray: 5 5,stroke:#c00
+    style CPU fill:#e8f4ff
+    style GPU fill:#e9ffe8

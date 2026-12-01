@@ -1,0 +1,18 @@
+%% IndiaFinTS-Risk — how a hypothesis becomes a reported number.
+%% R1/R3/R5/R6/R7 from AGENTS.md are enforced at the marked gates.
+flowchart TD
+    PRE["Pre-register hypothesis<br/>docs/hypotheses.md<br/>null + falsification condition"] --> GATE1{"Gate R11:<br/>previous phase exit<br/>gate passed?"}
+    GATE1 -->|"no"| STOP["Do not start"]
+    GATE1 -->|"yes"| DESIGN["Experimental design<br/>research/05_EXPERIMENTAL_DESIGN.md<br/>split, purge, metric, test"]
+    DESIGN --> IMPL["Implement model on TRAIN only"]
+    IMPL --> SEL["Select on VALIDATION"]
+    SEL --> GATE2{"Gate R5:<br/>test still frozen?"}
+    GATE2 -->|"no — touched"| INVALID["Result invalid;<br/>disclose and re-run"]
+    GATE2 -->|"yes"| TEST["Single read of TEST<br/>(Phase 7 only)"]
+    TEST --> STAT["QLIKE + DM test<br/>research/07_STATISTICAL_INFERENCE.md"]
+    STAT --> SAVE["Save predictions to runs/*.parquet<br/>+ table to reports/tables/*.md<br/>(Gate R6: no hand-typed numbers)"]
+    SAVE --> VERDICT["Verdict: supported / rejected /<br/>PARTIALLY REJECTED / NOT TESTED"]
+    VERDICT --> DOC["Write up with limitations<br/>research/08_RESEARCH_LIMITATIONS.md"]
+    DOC --> NEXT["Next hypothesis"]
+    style INVALID stroke:#c00,stroke-width:2px
+    style STOP stroke:#c00

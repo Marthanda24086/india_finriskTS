@@ -1,0 +1,55 @@
+%% IndiaFinTS-Risk — package architecture with real module paths.
+graph TD
+    subgraph CFG["configs/"]
+        C1["data.yaml"]
+        C2["features.yaml"]
+        C3["split.yaml"]
+        C4["models.yaml (partly unread)"]
+        C5["experiments.yaml (never read)"]
+    end
+    subgraph PKG["src/indiafints/"]
+        DATA["data/<br/>providers · alignment · validation · preprocessing"]
+        FEAT["features/<br/>returns · volatility · cross_asset · builder"]
+        TGT["targets/<br/>realised_volatility"]
+        MOD["models/<br/>base · har · garch · ml_models · deep_models · evaluation · mlp_onnx"]
+        REG["regimes/<br/>detector · evaluation"]
+        UNC["uncertainty/<br/>conformal · risk_metrics"]
+        HW["hardware/<br/>hardware_detector · cpu_monitor · gpu_monitor · npu_monitor · resource_manager · benchmark"]
+        VIS["visualisation/<br/>eda"]
+    end
+    subgraph SCR["scripts/"]
+        S1["download_data · validate_data · build_features"]
+        S2["run_baselines · run_ml_experiments · run_deep_experiments"]
+        S3["run_regime_experiments · run_uncertainty_experiments · generate_phase7_figures"]
+        S4["predict_live"]
+        S5["benchmark_baseline · benchmark_cpu_threading · benchmark_nvidia_gpu · benchmark_amd_npu"]
+    end
+    subgraph OUT["artefacts"]
+        O1["data/raw · interim · processed"]
+        O2["runs/*.parquet"]
+        O3["reports/tables · figures · optimization"]
+        O4["models/checkpoints/mlp_volatility.onnx"]
+        O5["dashboard/app.py (BROKEN — F1)"]
+    end
+    C1 --> DATA
+    C2 --> FEAT
+    C3 --> FEAT
+    DATA --> FEAT
+    DATA --> TGT
+    FEAT --> MOD
+    TGT --> MOD
+    MOD --> REG
+    MOD --> UNC
+    MOD --> OUT
+    HW --> S5
+    S1 --> DATA
+    S2 --> MOD
+    S3 --> REG
+    S3 --> UNC
+    S4 --> MOD
+    S4 --> UNC
+    S5 --> HW
+    OUT --> O5
+    style O5 stroke:#c00,stroke-width:2px
+    style C4 stroke-dasharray: 5 5
+    style C5 stroke-dasharray: 5 5

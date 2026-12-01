@@ -81,7 +81,7 @@ This project utilizes [`uv`](https://github.com/astral-sh/uv) for fast and deter
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/india_finriskTS.git
+git clone https://github.com/Marthanda24086/india_finriskTS.git
 cd india_finriskTS
 
 # Create virtual environment with Python 3.12

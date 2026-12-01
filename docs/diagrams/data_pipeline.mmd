@@ -1,0 +1,33 @@
+%% IndiaFinTS-Risk — data pipeline, raw files to frozen splits.
+%% Every node names the real module that performs the step.
+flowchart TD
+    A["Yahoo Finance<br/>^NSEI / ^NSEBANK / ^INDIAVIX"] -->|"yf.download(auto_adjust=False)"| B["YahooProvider.fetch<br/>data/providers.py"]
+    A2["Manual NSE CSV<br/>(fallback, unused)"] -.->|"CsvImportProvider"| B
+    B --> C["data/raw/*.parquet<br/>NSEI / NSEBANK / INDIAVIX<br/>2008-01-01 .. 2026-10-30"]
+    C --> D["manifest.json<br/>SHA-256 + row count + timestamp"]
+    C --> E["DataValidator.validate<br/>data/validation.py<br/>8 checks"]
+    E --> F["reports/tables/data_quality.md"]
+    C --> G["align_and_clean<br/>data/alignment.py"]
+    G --> H["data/interim/aligned_daily.parquet<br/>4619 x 23"]
+    H --> I["FeatureBuilder.build_raw_features<br/>features/builder.py"]
+    I --> J["returns: lags / squares / abs / cumulative"]
+    I --> K["volatility: rolling vol, RV, EWMA, semivariance, Parkinson"]
+    I --> L["cross_asset: Bank NIFTY ret/corr/cov/beta, VIX level/diff/VRP"]
+    J --> M["65 features + available_at metadata"]
+    K --> M
+    L --> M
+    H --> N["compute_target_dataset<br/>targets/realised_volatility.py<br/>RV(t,t+5) = sum r^2"]
+    M --> O["FeatureBuilder.partition_splits<br/>configs/split.yaml"]
+    N --> O
+    O --> P["train 2008-03-28 .. 2019-12-31<br/>2869 rows"]
+    O --> Q["validation 2020-01-01 .. 2021-12-31<br/>498 rows"]
+    O --> R["test 2022-01-03 .. 2026-10-23<br/>1187 rows"]
+    P --> S["RobustTrainScaler.fit(train only)"]
+    S --> T["data/processed/*_features_scaled.parquet"]
+    P --> U["data/processed/*_features_raw.parquet"]
+    P --> V["data/processed/*_targets.parquet"]
+    T --> W["scripts/run_*.py"]
+    U --> W
+    V --> W
+    style R fill:#ffe0e0,stroke:#c00
+    style N fill:#fff4d6,stroke:#c90
